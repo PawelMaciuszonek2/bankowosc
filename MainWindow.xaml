@@ -1,0 +1,27 @@
+﻿<Window x:Class="ATM_App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Bankomat Symulator" Height="400" Width="400">
+    <Grid Margin="20">
+        <StackPanel x:Name="LoginPanel" VerticalAlignment="Center" Visibility="Visible">
+            <TextBlock Text="Wprowadź PIN (domyślny: 1234)" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+            <PasswordBox x:Name="PinInput" FontSize="20" HorizontalContentAlignment="Center" MaxLength="4"/>
+            <Button Content="Zaloguj" Margin="0,10" Click="LoginClick" Height="40" Background="LightBlue"/>
+        </StackPanel>
+
+        <StackPanel x:Name="AtmPanel" Visibility="Collapsed">
+            <TextBlock x:Name="WelcomeTxt" Text="Witaj!" FontSize="18" FontWeight="Bold" Margin="0,0,0,10"/>
+            <TextBlock x:Name="BalanceTxt" Text="Saldo: 1000.00 PLN" FontSize="20" Foreground="Green" Margin="0,0,0,20"/>
+
+            <TextBlock Text="Kwota operacji:"/>
+            <TextBox x:Name="AmountInput" FontSize="18" Margin="0,5"/>
+
+            <UniformGrid Columns="2" Margin="0,10">
+                <Button Content="Wypłać" Click="WithdrawClick" Height="40" Margin="5"/>
+                <Button Content="Wpłać" Click="DepositClick" Height="40" Margin="5"/>
+            </UniformGrid>
+
+            <Button Content="Wyloguj" Click="LogoutClick" Margin="0,20" Background="LightPink"/>
+        </StackPanel>
+    </Grid>
+</Window>
